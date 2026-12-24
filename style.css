@@ -9,10 +9,33 @@ body {
   color: #e0e0e0;
   font-family: system-ui, -apple-system, sans-serif;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 16px;
   min-height: 100vh;
   user-select: none;
+}
+
+/* ---- Título ---- */
+.game-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.game-title h1 {
+  font-family: 'Bangers', 'Comic Sans MS', 'Comic Neue', cursive;
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  color: #7aa2f7;
+  text-shadow: 3px 3px 0 #bb9af7, 6px 6px 0 rgba(0, 0, 0, 0.5);
+}
+
+.game-icon {
+  flex-shrink: 0;
 }
 
 .wrapper {
