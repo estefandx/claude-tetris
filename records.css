@@ -1,0 +1,130 @@
+/* ---- Tabla de récords ---- */
+:root {
+  --record-highlight: rgba(122, 162, 247, 0.25);
+}
+
+[data-theme="light"] {
+  --record-highlight: rgba(47, 85, 196, 0.18);
+}
+
+#start-screen {
+  z-index: 2;
+}
+
+.records-heading {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--accent);
+}
+
+.records,
+.records-gameover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.records-gameover.hidden,
+#record-form.hidden {
+  display: none;
+}
+
+.records-table {
+  width: 250px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.records-table td {
+  padding: 4px 6px;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.records-table .rank {
+  width: 30px;
+  color: var(--muted);
+}
+
+.records-table .name {
+  text-align: left;
+}
+
+.records-table .points {
+  width: 90px;
+  text-align: right;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.records-table tr.highlight {
+  background: var(--record-highlight);
+  font-weight: 700;
+}
+
+.records-stat {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#record-message {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+#record-form {
+  display: flex;
+  gap: 6px;
+}
+
+#record-name {
+  width: 160px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+  user-select: text;
+}
+
+#record-form button,
+#play-btn {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#play-btn {
+  padding: 10px 40px;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+#record-form button:hover,
+#play-btn:hover {
+  background: var(--accent-hover);
+}
+
+#reset-records-btn {
+  background: none;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+}
