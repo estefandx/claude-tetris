@@ -141,8 +141,10 @@ function softDrop() {
 }
 
 function lockPiece() {
+  const linesBefore = lines;
   merge();
   clearLines();
+  Records.trackLock(board, lines - linesBefore, lines);
   spawn();
 }
 
@@ -247,6 +249,7 @@ function endGame() {
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  Records.showGameOver(score);
 }
 
 function togglePause() {
@@ -342,4 +345,9 @@ let savedTheme = null;
 try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) { /* ignorar */ }
 applyTheme(savedTheme === 'light' ? 'light' : 'dark', false);
 
-init();
+// Pantalla de inicio: no se juega hasta pulsar "Jugar"
+board = createBoard();
+current = next = { shape: [[0]] }; // vacía: solo para poder redibujar al cambiar tema
+gameOver = true; // bloquea teclado y pausa
+draw();
+Records.showStartScreen(init);

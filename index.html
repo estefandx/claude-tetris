@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="skins.css" />
   <link rel="stylesheet" href="pause.css" />
+  <link rel="stylesheet" href="records.css" />
 </head>
 <body>
   <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Activar modo claro">
@@ -104,13 +105,31 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="gameover-records" class="records-gameover hidden">
+          <p id="record-message" aria-live="polite"></p>
+          <form id="record-form" class="hidden">
+            <input id="record-name" type="text" maxlength="12" placeholder="Tu nombre" aria-label="Nombre del jugador" autocomplete="off" />
+            <button type="submit">Guardar</button>
+          </form>
+          <div id="gameover-table" class="records"></div>
+        </div>
         <button id="restart-btn">Reiniciar</button>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay hidden">
+      <div class="overlay-box">
+        <p class="records-heading">RÉCORDS</p>
+        <button id="play-btn" type="button">Jugar</button>
+        <div id="start-records" class="records"></div>
+        <button id="reset-records-btn" type="button">Resetear records</button>
       </div>
     </div>
   </div>
 
   <script src="skins.js"></script>
   <script src="pause.js"></script>
+  <script src="records.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
