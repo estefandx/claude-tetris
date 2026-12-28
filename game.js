@@ -199,6 +199,9 @@ function draw() {
     for (let c = 0; c < COLS; c++)
       drawBlock(ctx, c, r, board[r][c], BLOCK);
 
+  // al terminar, la pieza que no cupo no se dibuja encima del tablero
+  if (gameOver) return;
+
   // ghost
   const gy = ghostY();
   for (let r = 0; r < current.shape.length; r++)
@@ -243,6 +246,7 @@ function applyTheme(theme, persist) {
 function endGame() {
   gameOver = true;
   cancelAnimationFrame(animId);
+  draw(); // tablero final, incluida la última pieza fijada
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
@@ -274,6 +278,8 @@ function loop(ts) {
       lockPiece();
     }
   }
+  // endGame() pudo dispararse en este frame: no programar otro
+  if (gameOver) return;
   draw();
   animId = requestAnimationFrame(loop);
 }
